@@ -9,6 +9,8 @@ import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import { DemoContainer } from '@mui/x-date-pickers/internals/demo';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 
+import { endSeasonDate, startSeasonDate } from 'src/config-global';
+
 type TIputValue = Dayjs | null | undefined;
 type TSetInputValue = Dispatch<SetStateAction<Dayjs | null>>;
 
@@ -32,8 +34,8 @@ export default function DatePickerValue({
           slotProps={{
             toolbar: { hidden: true },
           }}
-          minDate={dayjs('2025-09-14')}
-          maxDate={dayjs('2026-07-31')}
+          minDate={dayjs(startSeasonDate)}
+          maxDate={dayjs(endSeasonDate)}
         />
       </DemoContainer>
     </LocalizationProvider>

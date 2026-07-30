@@ -5,34 +5,23 @@ import utc from 'dayjs/plugin/utc';
 import { useState, useEffect } from 'react';
 import timezone from 'dayjs/plugin/timezone';
 
-// import { Button } from '@mui/material';
 import Grid from '@mui/material/Unstable_Grid2';
 import Typography from '@mui/material/Typography';
 
+import { users, userKeys } from 'src/utils/users';
 import { formatTextDate } from 'src/utils/format-date';
+import { countPercent } from 'src/utils/format-number';
 import { sortData } from 'src/utils/sort-employee-list';
 import { generateColNames } from 'src/utils/generate-colnames';
 
 import { DashboardContent } from 'src/layouts/dashboard';
-
-// import {} from
-// _tasks,
-// _posts,
-// _timeline
-// 'src/_mock';
-
-import { users, userKeys } from 'src/utils/users';
-// import { AnalyticsOrderTimeline } from '../analytics-order-timeline';
-import { countPercent } from 'src/utils/format-number';
+import { analyticsTitle, startSeasonDate, firstConcertDate } from 'src/config-global';
 
 import DatePickerValue from 'src/components/input/DatePickerValue';
 
 import { AnalyticsCurrentVisits } from '../analytics-current-visits';
-// import { AnalyticsWebsiteVisits } from '../analytics-website-visits';
 import { AnalyticsWidgetSummary } from '../analytics-widget-summary';
-// import { AnalyticsCurrentSubject } from '../analytics-current-subject';
 import { AnalyticsConversionRates } from '../analytics-conversion-rates';
-// import { AnalyticsTrafficBySite } from '../analytics-traffic-by-site';
 import {
   months,
   setSeries,
@@ -77,8 +66,8 @@ export function OverviewAnalyticsView({ formattedData }: any) {
   const [employeeList, setEmployeeList] = useState<TEmplList>({});
   const [lastConcertDate, setLastConcertDate] = useState('');
   const [dateValue, setDateValue] = useState<Dayjs | null>(
-    !dayjs().isBefore(dayjs('2025-09-14')) ? dayjs() : dayjs('2025-09-14')
-  );
+    !dayjs().isBefore(dayjs(startSeasonDate)) ? dayjs() : dayjs(startSeasonDate)
+  ); // sets only in the calendar
   const [monthsRates, setMonthsRates] = useState<TRates>([[], [], [], []]);
 
   useEffect(() => {
@@ -148,7 +137,7 @@ export function OverviewAnalyticsView({ formattedData }: any) {
       const conDatesCount = getMonthsCount(getDatesArr(formatConcertData, 2));
       const rehDatesCount = getMonthsCount(getDatesArr(formatConcertData, 3));
 
-      for (let i = 9; i <= 12; i += 1) {
+      for (let i = 8; i <= 12; i += 1) {
         if (
           Object.prototype.hasOwnProperty.call(conDatesCount, i) ||
           Object.prototype.hasOwnProperty.call(rehDatesCount, i)
@@ -161,7 +150,7 @@ export function OverviewAnalyticsView({ formattedData }: any) {
         }
       }
 
-      for (let i = 1; i <= 8; i += 1) {
+      for (let i = 1; i <= 7; i += 1) {
         if (
           Object.prototype.hasOwnProperty.call(conDatesCount, i) ||
           Object.prototype.hasOwnProperty.call(rehDatesCount, i)
@@ -177,7 +166,6 @@ export function OverviewAnalyticsView({ formattedData }: any) {
       for (let i = 0; i < rates[0].length; i += 1) {
         rates[3].push(rates[1][i] + rates[2][i]);
       }
-      console.log(rates);
       return rates;
     }
 
@@ -186,6 +174,7 @@ export function OverviewAnalyticsView({ formattedData }: any) {
     function checkData() {
       if (formattedData.length) {
         const sortedData = sortData(formattedData, dateValue);
+        console.log('sortedData: ', sortedData);
         const lastConcert = sortedData
           .map((e: string[][], i: number) => (i ? e[2][e[2].length - 1] : [0]))
           .reverse()
@@ -193,6 +182,7 @@ export function OverviewAnalyticsView({ formattedData }: any) {
         const rates = createRateList(sortedData);
         setLastConcertDate(lastConcert);
         createEmployeeList(sortedData);
+        console.log('rates: ', rates);
         setMonthsRates(rates);
       }
     }
@@ -205,7 +195,7 @@ export function OverviewAnalyticsView({ formattedData }: any) {
         component="h4"
         variant="h5"
         sx={{ mb: { xs: 3, md: 5 } }}
-      >{`${formatTextDate(lastConcertDate)}`}</Typography>
+      >{`${formatTextDate(firstConcertDate, lastConcertDate)}`}</Typography>
       <DatePickerValue value={dateValue} setValue={setDateValue} />
 
       <Grid container spacing={3}>
@@ -278,7 +268,7 @@ export function OverviewAnalyticsView({ formattedData }: any) {
 
         <Grid xs={12}>
           <AnalyticsConversionRates
-            title="Сезон 2025-2026"
+            title={analyticsTitle}
             subheader={`Концерты - ${getArraySum(monthsRates[1])}. Репетиции - ${getArraySum(monthsRates[2])}. Всего - ${getArraySum(monthsRates[3])}.`}
             chart={{
               categories: monthsRates[0],

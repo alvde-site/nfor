@@ -1,4 +1,5 @@
 import type { Dayjs } from 'dayjs';
+import type { firstConcertDateT } from 'src/config-global';
 
 import dayjs from 'dayjs';
 import utc from 'dayjs/plugin/utc';
@@ -44,7 +45,7 @@ export function formatDate(d: string) {
   return res;
 }
 
-export function formatTextDate(date: string) {
+export function formatTextDate(firstCon: firstConcertDateT, date: string) {
   const curDate = new Date(date);
   const months = [
     'января',
@@ -61,7 +62,7 @@ export function formatTextDate(date: string) {
     'декабря',
   ];
   return months[curDate.getMonth()]
-    ? `Вызовы рассчитываются на период с 12 ${months[8]} 2025 года по ${curDate.getDate()} ${months[curDate.getMonth()]} ${curDate.getFullYear()} года (дата последнего концерта).`
+    ? `Вызовы рассчитываются на период с ${firstCon.date} ${months[firstCon.months]} ${firstCon.year} года по ${curDate.getDate()} ${months[curDate.getMonth()]} ${curDate.getFullYear()} года (дата последнего концерта).`
     : '';
 }
 
