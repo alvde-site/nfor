@@ -71,8 +71,6 @@ export function AnalyticsNews({ title, subheader, list, ...other }: Props) {
 
 function PostItem({ sx, item, ...other }: BoxProps & { item: Props['list'][number] }) {
   const [open, setOpen] = useState(false);
-  // const theme = useTheme();
-  // console.log(theme);
 
   const handleClick = () => {
     setOpen(!open);

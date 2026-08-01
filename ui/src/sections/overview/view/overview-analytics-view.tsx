@@ -174,7 +174,6 @@ export function OverviewAnalyticsView({ formattedData }: any) {
     function checkData() {
       if (formattedData.length) {
         const sortedData = sortData(formattedData, dateValue);
-        console.log('sortedData: ', sortedData);
         const lastConcert = sortedData
           .map((e: string[][], i: number) => (i ? e[2][e[2].length - 1] : [0]))
           .reverse()
@@ -182,7 +181,6 @@ export function OverviewAnalyticsView({ formattedData }: any) {
         const rates = createRateList(sortedData);
         setLastConcertDate(lastConcert);
         createEmployeeList(sortedData);
-        console.log('rates: ', rates);
         setMonthsRates(rates);
       }
     }

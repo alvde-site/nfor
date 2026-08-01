@@ -71,23 +71,6 @@ export function HomeView({ formattedData }: any) {
 
         setConcertList(featureConList);
       }
-      //   else {
-      //     console.log('overview-analitics-view  else');
-      //     const localData = JSON.parse(localStorage.getItem('initData')!);
-
-      //     const sortedData = sortData(localData, dayjs(dateValue));
-      //     const lastConcert = localData
-      //       .map((e: string[][], i: number) => (i ? e[2][e[2].length - 1] : [0]))
-      //       .reverse()
-      //       .find((d: string) => dayjs(dateValue) >= dayjs(d));
-      //     setLastConcertDate(lastConcert);
-      //     createEmployeeList(sortedData);
-      //     const conList = createConcertList(localData);
-      //     const featureConList = conList.filter(
-      //       (e) => dayjs(dateValue).startOf('day') <= dayjs(e.concertDate[e.concertDate.length - 1])
-      //     );
-      //     setConcertList(featureConList);
-      //   }
     }
     checkData();
   }, [formattedData]);
