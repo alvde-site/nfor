@@ -20,6 +20,7 @@ import { _workspaces } from '../config-nav-workspace';
 import { MenuButton } from '../components/menu-button';
 import { LayoutSection } from '../core/layout-section';
 import { HeaderSection } from '../core/header-section';
+import { NavUpgrade } from '../components/nav-upgrade';
 import { AccountPopover } from '../components/account-popover';
 // import { LanguagePopover } from '../components/language-popover';
 // import { NotificationsPopover } from '../components/notifications-popover';
@@ -86,6 +87,16 @@ export function DashboardLayout({ sx, children, header }: DashboardLayoutProps) 
                   workspaces={_workspaces}
                 />
               </>
+            ),
+            centerArea: (
+              <Box
+                sx={{
+                  // ml: -1,
+                  [theme.breakpoints.up(layoutQuery)]: { display: 'none' },
+                }}
+              >
+                <NavUpgrade sx={{ mb: 0 }} />
+              </Box>
             ),
             rightArea: cookies.isSignin && (
               <Box gap={1} display="flex" alignItems="center">
