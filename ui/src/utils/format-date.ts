@@ -85,6 +85,7 @@ export const fHourWeek = (end: Dayjs | null, totalValue: number, start: string =
   if (rawDiff <= 0) return '0 ч/нед';
   const dayDiff = Math.min(Math.max(rawDiff, 7), maxSeasonDays);
   const weeks = dayDiff / 7;
-  const hoursPerWeek = Math.round((number * 4) / weeks);
+  // 4 часа вызов + 2,67 часа самостоятельных занятий = 6 часов на вызов
+  const hoursPerWeek = Math.round((number * 6.67) / weeks);
   return `${hoursPerWeek} ч/нед`;
 };
