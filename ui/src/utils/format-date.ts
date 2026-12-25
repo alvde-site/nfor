@@ -1,16 +1,17 @@
 import type { Dayjs } from 'dayjs';
-import type { firstConcertDateT } from 'src/config-global';
 
 import dayjs from 'dayjs';
 import utc from 'dayjs/plugin/utc';
 import timezone from 'dayjs/plugin/timezone';
+
+import { maxSeasonDays, startSeasonDate, type firstConcertDateT } from 'src/config-global';
 
 import { processInput } from './format-number';
 
 dayjs.extend(utc);
 dayjs.extend(timezone);
 
-const seasonStart = `${dayjs().year()}-08-15`;
+const seasonStart = startSeasonDate;
 
 export function formatDate(d: string) {
   let result = '';
@@ -80,6 +81,10 @@ export const formatConRehDate = (res: any) =>
 export const fHourWeek = (end: Dayjs | null, totalValue: number, start: string = seasonStart) => {
   const number = processInput(totalValue);
   if (number === null || number === 0 || end === null) return '0 ч/нед';
-  const dayDiff = dayjs(end).diff(start, 'day') <= 300 ? dayjs(end).diff(start, 'day') : 300;
-  return `${Math.round((totalValue * 4) / Math.round(dayDiff / 7))} ч/нед`;
+  const rawDiff = dayjs(end).startOf('day').diff(dayjs(start).startOf('day'), 'day') + 1;
+  if (rawDiff <= 0) return '0 ч/нед';
+  const dayDiff = Math.min(Math.max(rawDiff, 7), maxSeasonDays);
+  const weeks = dayDiff / 7;
+  const hoursPerWeek = Math.round((number * 4) / weeks);
+  return `${hoursPerWeek} ч/нед`;
 };
